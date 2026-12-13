@@ -1,8 +1,9 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import FloatingControls from './components/FloatingControls';
 import AlanPage from './pages/AlanPage';
-import ResumePage from './pages/ResumePage';
+const ResumePage = lazy(() => import('./pages/ResumePage'));
 
 // Admin CMS Components
 import AdminBar from './admin/components/AdminBar';
@@ -44,12 +45,14 @@ export default function App() {
       <AdminLogoutModal />
 
       <FloatingControls />
-      <AnimatePresence mode="wait">
-        <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<AnimatedPage><AlanPage /></AnimatedPage>} />
-          <Route path="/resume" element={<AnimatedPage><ResumePage /></AnimatedPage>} />
-        </Routes>
-      </AnimatePresence>
+      <Suspense fallback={null}>
+        <AnimatePresence mode="wait">
+          <Routes location={location} key={location.pathname}>
+            <Route path="/" element={<AnimatedPage><AlanPage /></AnimatedPage>} />
+            <Route path="/resume" element={<AnimatedPage><ResumePage /></AnimatedPage>} />
+          </Routes>
+        </AnimatePresence>
+      </Suspense>
     </>
   );
 }

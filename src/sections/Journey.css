@@ -89,11 +89,11 @@
 
 @media (max-width: 768px) {
   .timeline-line {
-    left: 20px;
+    left: 14px;
   }
   .timeline-item {
     width: 100%;
-    padding: 0 0 30px 50px;
+    padding: 0 0 24px 38px;
     text-align: left;
   }
   .timeline-item.left,
@@ -103,7 +103,10 @@
   }
   .timeline-item.left .timeline-dot,
   .timeline-item.right .timeline-dot {
-    left: 12px;
+    left: 6px;
     right: auto;
+  }
+  .timeline-content {
+    padding: 16px 18px;
   }
 }

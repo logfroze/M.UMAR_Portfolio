@@ -1,0 +1,132 @@
+# Implementation Plan: Add 'Internships' Section to Alan-Portfolio
+
+Create a dedicated, modern **Internships** section in Alan's portfolio featuring his 1-month Online Internship offered by **CodeAlpha** (10th September – 10th October), categorized into two programs (**FrontEnd Development** and **Python Programming**), showcasing all 7 completed projects with cards, preview images, and live links.
+
+## User Review Required
+
+> [!IMPORTANT]
+> - The new section will be linked in the top header navbar right after **Projects** as `<Internships;>` matching the portfolio's code-syntax nav styling.
+> - The section will be rendered on the main page (`AlanPage.jsx`) immediately after `<Projects />` and before `<ResumeSection />`.
+> - Preview images from `F:\PROJECTS\OWN\CodeAlpha Internships` will be copied into `public/internships/codealpha/` so they are bundled and served cleanly with Vite.
+
+---
+
+## Proposed Changes
+
+### Asset Management
+
+#### [NEW] Assets in `public/internships/codealpha/`
+Copy the project preview images into the portfolio's public assets directory:
+- **FrontEnd Program Preview Images**:
+  - `image_gallery.png` (from `FrontEnd-intern\projects preview images\image_gallery.png`)
+  - `calculator.png` (from `FrontEnd-intern\projects preview images\calculator.png`)
+  - `music_player.png` (from `FrontEnd-intern\projects preview images\music_player.png`)
+- **Python Programming Program Preview Images**:
+  - `hangman_game.png` (from `Python-intern\projects preview images\hangman_game.png`)
+  - `stock_tracker.png` (from `Python-intern\projects preview images\stock_tracker.png`)
+  - `task_automation.png` (from `Python-intern\projects preview images\task_automation.png`)
+  - `chatbot.png` (from `Python-intern\projects preview images\chatbot.png`)
+
+---
+
+### Data Layer
+
+#### [NEW] [internships.js](file:///f:/PROJECTS/OWN/WEBSITES/Alan-Portfolio/src/data/internships.js)
+Define structured data for internships and projects:
+- **Internship Meta**:
+  - Organization: `CodeAlpha`
+  - Title: `Software Development Intern`
+  - Period: `10th September – 10th October` (1 Month)
+  - Type / Mode: `Online`
+  - Description: Highlights hands-on industry tasks across frontend engineering and Python application development.
+- **Programs & Projects**:
+  - **Program 1: FrontEnd Development** (3 projects):
+    1. **CodeAlpha Image Gallery**
+       - Live: `https://logfroze.github.io/CodeAlpha_ImageGallery/`
+       - GitHub: `https://github.com/logfroze/CodeAlpha_ImageGallery`
+       - Image: `/internships/codealpha/image_gallery.png`
+       - Tech: `['HTML', 'CSS', 'JavaScript', 'Responsive Design']`
+       - Description: Responsive editorial photo archive with category filtering, full-screen lightbox, aspect ratio selection, and live image contributions.
+    2. **CodeAlpha Calculator**
+       - Live: `https://logfroze.github.io/CodeAlpha_Calculator/`
+       - GitHub: `https://github.com/logfroze/CodeAlpha_Calculator`
+       - Image: `/internships/codealpha/calculator.png`
+       - Tech: `['HTML', 'CSS', 'JavaScript', 'Keyboard Navigation']`
+       - Description: Interactive calculator supporting real-time arithmetic, clear display, error states, and full keyboard input integration.
+    3. **CodeAlpha Music Player**
+       - Live: `https://logfroze.github.io/CodeAlpha_MusicPlayer/`
+       - GitHub: `https://github.com/logfroze/CodeAlpha_MusicPlayer`
+       - Image: `/internships/codealpha/music_player.png`
+       - Tech: `['HTML', 'CSS', 'JavaScript', 'Web Audio']`
+       - Description: Feature-rich music player featuring track queues, seekable progress bars, animated disc playback, and playlist navigation.
+  - **Program 2: Python Programming** (4 projects):
+    1. **Hangman Game**
+       - Live: `https://codealpha-hangman-game.vercel.app/`
+       - GitHub: `https://github.com/logfroze/CodeAlpha_Hangman`
+       - Image: `/internships/codealpha/hangman_game.png`
+       - Tech: `['Python', 'React', 'TypeScript', 'Tailwind CSS']`
+       - Description: Interactive Hangman word puzzle web application with graphic state rendering, clue reveals, keyboard guess tracking, and sound fx.
+    2. **Stock Portfolio Tracker**
+       - Live: `https://codealpha-stock-portfolio.vercel.app/`
+       - GitHub: `https://github.com/logfroze/CodeAlpha_StockPortfolio`
+       - Image: `/internships/codealpha/stock_tracker.png`
+       - Tech: `['Python', 'React', 'TypeScript', 'Financial Logic']`
+       - Description: Real-time investment calculation platform with dynamic price modeling, portfolio allocation, and profit/loss analytics.
+    3. **Task Automation Suite**
+       - Live: `https://codealpha-task-automation.vercel.app/`
+       - GitHub: `https://github.com/logfroze/CodeAlpha_TaskAutomation`
+       - Image: `/internships/codealpha/task_automation.png`
+       - Tech: `['Python', 'Automation', 'React', 'TypeScript']`
+       - Description: Workflow automation engine designed for intelligent file sorting, batch processing, and rule-based organizational pipelines.
+    4. **Basic AI Chatbot**
+       - Live: `https://codealpha-chatbot-zeta.vercel.app/`
+       - GitHub: `https://github.com/logfroze/CodeAlpha_Chatbot`
+       - Image: `/internships/codealpha/chatbot.png`
+       - Tech: `['Python', 'NLP', 'React', 'TypeScript']`
+       - Description: Conversational chatbot featuring contextual intents, simulated AI thinking, keyword recognition, and quick prompts.
+
+---
+
+### UI Components & Styling
+
+#### [NEW] [Internships.jsx](file:///f:/PROJECTS/OWN/WEBSITES/Alan-Portfolio/src/sections/Internships.jsx)
+- **Header**: Section label `Internships`, Section title `Professional Internships`, descriptive subtitle.
+- **Internship Overview Card**:
+  - CodeAlpha company badge, duration badge (`10th September - 10th October`), category badge (`Online`), and status badge.
+- **Program Switcher / Filter Tabs**:
+  - Filter by `All Programs (7)`, `FrontEnd Development (3)`, and `Python Programming (4)`.
+- **Project Cards**:
+  - Matches the aesthetic of `Projects.jsx` (smooth hover lift, card overlays with Code & Live Demo buttons, tech badges with color coding, program tags, and direct links).
+
+#### [NEW] [Internships.css](file:///f:/PROJECTS/OWN/WEBSITES/Alan-Portfolio/src/sections/Internships.css)
+- Sleek dark/light theme integration using the portfolio's CSS variables (`--card`, `--border`, `--primary`, `--text`, `--secondary`, etc.).
+- Responsive grid layout adapting seamlessly from multi-column desktop to mobile.
+
+---
+
+### Page & Navigation Integration
+
+#### [MODIFY] [Navbar.jsx](file:///f:/PROJECTS/OWN/WEBSITES/Alan-Portfolio/src/components/Navbar.jsx)
+- Add `{ id: 'internships', label: 'Internships' }` to `navItems` right after `projects`.
+
+#### [MODIFY] [AlanPage.jsx](file:///f:/PROJECTS/OWN/WEBSITES/Alan-Portfolio/src/pages/AlanPage.jsx)
+- Import `Internships` from `../sections/Internships`.
+- Render `<Internships />` directly between `<Projects />` and `<ResumeSection />`.
+
+---
+
+## Verification Plan
+
+### Automated / Build Verification
+- Check for syntax errors and build readiness:
+  ```powershell
+  npm run build
+  ```
+- Verify dev server is functioning with no runtime errors.
+
+### Manual Verification
+- Verify the header navbar displays `<Internships;>` and smoothly scrolls down to the `#internships` section when clicked.
+- Verify the active section highlighter in the navbar updates when scrolling through the Internships section.
+- Verify the program filter tabs (All Programs, FrontEnd Development, Python Programming) filter cards dynamically.
+- Verify all 7 project cards render with their respective preview images, descriptions, tech tags, and clickable GitHub / Live Demo links.
+- Test responsiveness across mobile and desktop viewport widths.

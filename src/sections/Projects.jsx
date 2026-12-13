@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt, FaClock, FaCheckCircle, FaHourglassHalf, FaThLarge, FaChevronDown, FaChevronUp } from 'react-icons/fa';
+import { FaGithub, FaExternalLinkAlt, FaClock, FaCheckCircle, FaHourglassHalf, FaThLarge, FaChevronDown, FaChevronUp, FaCrown } from 'react-icons/fa';
 import { usePortfolioData } from '../admin/context/AdminDataContext';
 import { projects as fallbackProjects, projectCategories } from '../data/projects';
 import './Projects.css';
@@ -8,6 +8,11 @@ import './Projects.css';
 /* Color map for tech badges */
 const techColors = {
   'React': '#61dafb',
+  'React Native': '#61dafb',
+  'Next.js': '#a5b4fc',
+  'Expo': '#cbd5e1',
+  'Supabase': '#3ecf8e',
+  'Tailwind CSS': '#38bdf8',
   'Node.js': '#68a063',
   'MongoDB': '#4db33d',
   'Bootstrap': '#7952b3',
@@ -22,6 +27,8 @@ const techColors = {
   'Responsive Design': '#58a6ff',
   'Figma': '#a259ff',
   'Laravel': '#ff2d20',
+  'Three.js': '#94a3b8',
+  'AI': '#c084fc',
 };
 
 const STATUS_TABS = [
@@ -104,7 +111,9 @@ export default function Projects() {
               src={project.image}
               alt={project.name}
               className="project-image-real"
-              loading="lazy"
+              loading={isFeatured || i < 2 ? 'eager' : 'lazy'}
+              decoding="async"
+              fetchPriority={isFeatured ? 'high' : undefined}
             />
           ) : (
             <div className="project-image-placeholder" data-type={project.name.charAt(0).toLowerCase()}>
@@ -122,15 +131,19 @@ export default function Projects() {
             </div>
           )}
 
-          {/* Hover overlay with action buttons - only for live projects */}
-          {isLive && (
+          {/* Hover overlay with action buttons - only for live projects with external links */}
+          {isLive && ((project.github && project.github !== '#') || (project.live && !project.live.startsWith('#'))) && (
             <div className="project-card-overlay">
-              <a href={project.github} className="project-overlay-btn" title="GitHub" target="_blank" rel="noopener noreferrer">
-                <FaGithub />
-              </a>
-              <a href={project.live} className="project-overlay-btn" title="Live Demo" target="_blank" rel="noopener noreferrer">
-                <FaExternalLinkAlt />
-              </a>
+              {project.github && project.github !== '#' && (
+                <a href={project.github} className="project-overlay-btn" title="GitHub" target="_blank" rel="noopener noreferrer">
+                  <FaGithub />
+                </a>
+              )}
+              {project.live && !project.live.startsWith('#') && (
+                <a href={project.live} className="project-overlay-btn" title="Live Demo" target="_blank" rel="noopener noreferrer">
+                  <FaExternalLinkAlt />
+                </a>
+              )}
             </div>
           )}
         </div>
@@ -155,12 +168,20 @@ export default function Projects() {
           <div className="project-card-links">
             {isLive ? (
               <>
-                <a href={project.github} className="project-link" target="_blank" rel="noopener noreferrer">
-                  <FaGithub /> Code
-                </a>
-                <a href={project.live} className="project-link project-link-primary" target="_blank" rel="noopener noreferrer">
-                  <FaExternalLinkAlt /> Live Demo
-                </a>
+                {project.github && project.github !== '#' && (
+                  <a href={project.github} className="project-link" target="_blank" rel="noopener noreferrer">
+                    <FaGithub /> Code
+                  </a>
+                )}
+                {project.live && !project.live.startsWith('#') ? (
+                  <a href={project.live} className="project-link project-link-primary" target="_blank" rel="noopener noreferrer">
+                    <FaExternalLinkAlt /> Live Demo
+                  </a>
+                ) : (
+                  <span className="project-link project-link-primary">
+                    <FaCrown /> Owned Flagship Product
+                  </span>
+                )}
               </>
             ) : (
               <span className="project-link project-link-coming-soon">

@@ -20,9 +20,36 @@ const staticStats = [
 
 const staticParagraphs = [
   "I'm Muhammad Umar.",
-  "A Full Stack Developer, Digital Creator, Designer, and Writer passionate about building meaningful digital experiences. Currently in my final semester of BSCS, I've spent the past years honing my skills across web development, app development, graphic design, video editing, and content creation.",
-  "With 3 years of martial arts training in Shotokan Karate, I bring the same discipline, focus, and consistency to every project I undertake. I believe in continuous learning, clean code, and designs that speak louder than words.",
-  "My approach combines technical precision with creative thinking whether I'm building a full-stack application, designing a brand identity, or crafting compelling content. I don't just build software; I create complete digital experiences.",
+  "A Full Stack Developer, Product Founder, Digital Creator, and Writer passionate about building scalable digital ecosystems. I am the Founder & Owner of AXENDRA (my flagship cloud-synced project command center and zero-knowledge vault managing 29+ software products), Kamplyra (an all-in-one student super app and campus marketplace), and LogFroze (a multi-surface food delivery and vendor marketplace ecosystem).",
+  "With 3 years of martial arts training in Shotokan Karate, I bring the same discipline, focus, and consistency to every system I architect. I believe in continuous learning, clean engineering, and products built for real-world impact.",
+  "My approach combines technical precision with product ownership — whether I'm engineering full-stack Next.js, React Native, and Laravel platforms, designing brand systems, or leading end-to-end delivery.",
+];
+
+const ventures = [
+  {
+    name: 'AXENDRA',
+    role: 'Flagship Platform · Founder',
+    flagship: true,
+    description:
+      'Centralized, cloud-synced project management command center & PWA tracking 29+ personal, client, and startup products with live site/DB health monitoring, cloud account mapping, and zero-knowledge KeyNest encryption.',
+    stack: 'Next.js 16 • Supabase • RLS • KeyNest Vault',
+  },
+  {
+    name: 'KAMPLYRA',
+    role: 'Founder',
+    flagship: false,
+    description:
+      'All-in-one connected student super app, academic operating system, and multi-tenant campus marketplace with Mr. Paper AI assistant, digital classrooms, and verified campus commerce.',
+    stack: 'React Native / Expo • Laravel • Filament • AI',
+  },
+  {
+    name: 'LogFroze',
+    role: 'Founder',
+    flagship: false,
+    description:
+      'Multi-surface homemade food delivery & multi-vendor marketplace ecosystem spanning multi-role mobile apps, Laravel API, web-admin portal, ordering kiosk software, and Safepay/PayFast payments.',
+    stack: 'Expo • Laravel • React • Safepay & PayFast',
+  },
 ];
 
 export default function About() {
@@ -66,7 +93,7 @@ export default function About() {
           >
             <div className="about-photo">
               <div className="about-photo-placeholder">
-                <img src="/about/My image.png" alt="Alan Hanma Umar" />
+                <img src="/about/my-image.webp" alt="Alan Hanma Umar" loading="lazy" decoding="async" />
               </div>
               <div className="about-photo-border" />
             </div>
@@ -115,6 +142,37 @@ export default function About() {
             </div>
           </motion.div>
         </div>
+
+        {/* Ventures & Ownership Showcase */}
+        <motion.div
+          className="about-ventures"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="about-ventures-header">
+            <h3 className="about-ventures-title">Owned Platforms &amp; Ventures</h3>
+            <p className="about-ventures-sub">Products founded, architected, and owned end-to-end</p>
+          </div>
+          <div className="about-ventures-grid">
+            {ventures.map((v) => (
+              <div
+                key={v.name}
+                className={`about-venture-card card-base ${v.flagship ? 'about-venture-card--flagship' : ''}`}
+              >
+                <div className="about-venture-top">
+                  <h4 className="about-venture-name">{v.name}</h4>
+                  <span className={`about-venture-role ${v.flagship ? 'about-venture-role--flagship' : ''}`}>
+                    {v.role}
+                  </span>
+                </div>
+                <p className="about-venture-desc">{v.description}</p>
+                <p className="about-venture-stack">{v.stack}</p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

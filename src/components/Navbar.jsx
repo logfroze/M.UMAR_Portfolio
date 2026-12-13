@@ -113,7 +113,7 @@ export default function Navbar() {
         <div className="nav-brand-group">
 
           <a href="#home" className="nav-brand" onClick={handleBrandClick}>
-            <img src="/logos/pwa-logo.png" alt="Alan Logo" className="brand-logo-img" />
+            <img src="/logos/pwa-logo.webp" alt="Alan Logo" className="brand-logo-img" width="38" height="38" decoding="async" />
             <span className="brand-text">Alan<span className="brand-dot">.</span></span>
           </a>
         </div>

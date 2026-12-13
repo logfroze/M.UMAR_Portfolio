@@ -1,0 +1,83 @@
+# Walkthrough: Added 'Internships' Section to Alan's Portfolio
+
+A new **Internships** section has been added to Alan's portfolio, featuring the 1-month Online Internship offered by **CodeAlpha** (10th September – 10th October), categorized into dual engineering tracks (**FrontEnd Development** and **Python Programming**), and showcasing 7 interactive project cards with preview images, tech tags, and links.
+
+---
+
+## Key Features Added
+
+### 1. Header Navigation Integration
+- Added `<Internships;>` to the top header navbar right after `<Projects;>`.
+- Preserves the syntax-highlighted code styling (`code-bracket`, `code-name`, `code-semi`).
+- Smooth scrolling and active section tracking automatically update when navigating to or scrolling through `#internships`.
+
+### 2. CodeAlpha Internship Showcase Banner
+- **Company & Verification**: Stylized **CodeAlpha** gradient badge with a live verified status pulse dot.
+- **Internship Title**: `1st One Month Internship @ CodeAlpha`.
+- **Duration**: `10th September – 10th October` (1 Month).
+- **Category / Type**: `Online / Remote`.
+- **Key Metrics Grid**:
+  - Duration: `1 Month (10 Sep – 10 Oct)`
+  - Format: `Online / Remote`
+  - Specialized Tracks: `FrontEnd & Python`
+  - Total Projects: `7 Production Projects`
+
+### 3. Program Switcher Tabs
+- **All Programs (7)**: View all 7 completed projects.
+- **FrontEnd Development (3)**: Filters to the 3 frontend web applications.
+- **Python Programming (4)**: Filters to the 4 Python applications.
+
+### 4. 7 Projects with Previews & Links
+
+#### FrontEnd Development Track (3 Projects):
+1. **CodeAlpha Image Gallery**
+   - **Live Demo**: [https://logfroze.github.io/CodeAlpha_ImageGallery/](https://logfroze.github.io/CodeAlpha_ImageGallery/)
+   - **GitHub**: [https://github.com/logfroze/CodeAlpha_ImageGallery](https://github.com/logfroze/CodeAlpha_ImageGallery)
+   - **Preview**: `calculator.png` / `image_gallery.png`
+   - **Tech**: HTML, CSS, JavaScript, Responsive Design
+2. **Interactive Web Calculator**
+   - **Live Demo**: [https://logfroze.github.io/CodeAlpha_Calculator/](https://logfroze.github.io/CodeAlpha_Calculator/)
+   - **GitHub**: [https://github.com/logfroze/CodeAlpha_Calculator](https://github.com/logfroze/CodeAlpha_Calculator)
+   - **Tech**: HTML, CSS, JavaScript
+3. **Music Player Web App**
+   - **Live Demo**: [https://logfroze.github.io/CodeAlpha_MusicPlayer/](https://logfroze.github.io/CodeAlpha_MusicPlayer/)
+   - **GitHub**: [https://github.com/logfroze/CodeAlpha_MusicPlayer](https://github.com/logfroze/CodeAlpha_MusicPlayer)
+   - **Tech**: HTML, CSS, JavaScript, Web Audio
+
+#### Python Programming Track (4 Projects):
+1. **Hangman Game Application**
+   - **Live Demo**: [https://codealpha-hangman-game.vercel.app/](https://codealpha-hangman-game.vercel.app/)
+   - **GitHub**: [https://github.com/logfroze/CodeAlpha_Hangman](https://github.com/logfroze/CodeAlpha_Hangman)
+   - **Tech**: Python, React, TypeScript, Tailwind CSS
+2. **Stock Portfolio Tracker**
+   - **Live Demo**: [https://codealpha-stock-portfolio.vercel.app/](https://codealpha-stock-portfolio.vercel.app/)
+   - **GitHub**: [https://github.com/logfroze/CodeAlpha_StockPortfolio](https://github.com/logfroze/CodeAlpha_StockPortfolio)
+   - **Tech**: Python, React, TypeScript, Tailwind CSS
+3. **Task Automation Suite**
+   - **Live Demo**: [https://codealpha-task-automation.vercel.app/](https://codealpha-task-automation.vercel.app/)
+   - **GitHub**: [https://github.com/logfroze/CodeAlpha_TaskAutomation](https://github.com/logfroze/CodeAlpha_TaskAutomation)
+   - **Tech**: Python, Automation, React, TypeScript
+4. **Rule-Based & AI Chatbot**
+   - **Live Demo**: [https://codealpha-chatbot-zeta.vercel.app/](https://codealpha-chatbot-zeta.vercel.app/)
+   - **GitHub**: [https://github.com/logfroze/CodeAlpha_Chatbot](https://github.com/logfroze/CodeAlpha_Chatbot)
+   - **Tech**: Python, NLP, React, TypeScript
+
+---
+
+## Visual Verification
+
+### Verification Recording
+![Browser Verification Recording](C:\Users\uhmaa\.gemini\antigravity-ide\brain\b39049c7-0819-4900-b818-fd9a6166f0b2\internships_section_verification_1788897933124.webp)
+
+### Internships Section Screenshot
+![Internships Section Screenshot](C:\Users\uhmaa\.gemini\antigravity-ide\brain\b39049c7-0819-4900-b818-fd9a6166f0b2\internships_section_1788898054257.png)
+
+---
+
+## Modified & Created Files
+- [internships.js](file:///f:/PROJECTS/OWN/WEBSITES/Alan-Portfolio/src/data/internships.js): Structured data for the internship, programs, and project items.
+- [Internships.jsx](file:///f:/PROJECTS/OWN/WEBSITES/Alan-Portfolio/src/sections/Internships.jsx): React component rendering the section header, internship banner, program tabs, and cards.
+- [Internships.css](file:///f:/PROJECTS/OWN/WEBSITES/Alan-Portfolio/src/sections/Internships.css): Styles matching the dark/light portfolio aesthetic.
+- [Navbar.jsx](file:///f:/PROJECTS/OWN/WEBSITES/Alan-Portfolio/src/components/Navbar.jsx): Added `<Internships;>` navigation button.
+- [AlanPage.jsx](file:///f:/PROJECTS/OWN/WEBSITES/Alan-Portfolio/src/pages/AlanPage.jsx): Integrated the `<Internships />` section between `<Projects />` and `<ResumeSection />`.
+- `public/internships/codealpha/*`: Copied 7 preview images into the public assets directory.

@@ -1,0 +1,55 @@
+# Implementation Plan: Professional Web Resume
+
+Based on your detailed requirements, here is the plan to build the dedicated `/resume` route. This will integrate cleanly into your existing Vite/React architecture without disturbing the main portfolio.
+
+## Open Questions
+- Are you comfortable with using the browser's native **Print to PDF** functionality for the PDF export? It generally provides the highest quality, most text-selectable PDF result compared to heavy javascript libraries. I will provide a highly optimized `@media print` stylesheet to ensure the browser formats it perfectly as an A4 document.
+
+## Proposed Changes
+
+### 1. Data Structure
+
+#### [NEW] [src/data/resumeData.js](file:///f:/PROJECTS/OWN/WEBSITES/Alan-Portfolio/src/data/resumeData.js)
+- A centralized source of truth for the CV.
+- Will contain sections for `personal`, `summary`, `education`, `experience`, `projects`, `skills`, and `technologies`, drawing from your existing `skills.js`, `projects.js`, and `timeline.js`.
+
+### 2. Resume Components & Page
+
+#### [NEW] [src/pages/ResumePage.jsx](file:///f:/PROJECTS/OWN/WEBSITES/Alan-Portfolio/src/pages/ResumePage.jsx)
+- The main container for the `/resume` route.
+- Will feature a toolbar at the top with "← Back to Portfolio", "Download PDF" (triggers print), and "Download PNG" buttons.
+- Contains the A4-styled CV container wrapper.
+
+#### [NEW] [src/pages/ResumePage.css](file:///f:/PROJECTS/OWN/WEBSITES/Alan-Portfolio/src/pages/ResumePage.css)
+- Will contain the specific styling for the CV document.
+- **Visual Style**: Clean white background, dark typography, teal/turquoise accents, precise spacing, and rounded profile image, matching your reference.
+- **Desktop/Mobile**: Two-column grid on desktop, single-column on mobile.
+- **Print Styles**: A robust `@media print` section to hide the toolbar, remove backgrounds, enforce A4 dimensions, and ensure clean page breaks.
+
+#### [NEW] `src/components/resume/*`
+- I will create a modular set of components (`ResumeHeader`, `ResumeProfile`, `ResumeExperience`, `ResumeEducation`, `ResumeSkills`) to keep `ResumePage.jsx` clean and strictly data-driven via `resumeData.js`.
+
+### 3. Routing & Navigation
+
+#### [MODIFY] [src/App.jsx](file:///f:/PROJECTS/OWN/WEBSITES/Alan-Portfolio/src/App.jsx)
+- Add `<Route path="/resume" element={<AnimatedPage><ResumePage /></AnimatedPage>} />`.
+
+#### [MODIFY] [src/components/Navbar.jsx](file:///f:/PROJECTS/OWN/WEBSITES/Alan-Portfolio/src/components/Navbar.jsx)
+- Add a "Resume" button to the existing desktop and mobile navigation menus that securely routes the user to `/resume` using `react-router-dom`'s `Link` or `useNavigate`.
+
+### 4. Dependencies
+
+#### [MODIFY] [package.json](file:///f:/PROJECTS/OWN/WEBSITES/Alan-Portfolio/package.json)
+- Install `html-to-image` (or `html2canvas`) to power the "Download PNG" functionality flawlessly directly from the DOM.
+
+## Verification Plan
+
+### Automated / Build
+- Run `npm install` to grab the new image export library.
+- Run `npm run dev` and ensure no routing conflicts exist.
+
+### Manual Verification
+- Navigate to `/resume`. Verify A4 desktop styling and mobile readability.
+- Click "Print/Download PDF" and verify the browser's print preview shows a pristine, A4 document without the website navigation or buttons.
+- Click "Download PNG" and verify it downloads a cropped image of the CV only.
+- Verify the main portfolio at `/` remains entirely unaffected.

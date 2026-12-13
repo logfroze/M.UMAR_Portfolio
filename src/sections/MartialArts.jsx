@@ -157,6 +157,7 @@ export default function MartialArts() {
                       src={encodeURI(doc.image)}
                       alt={doc.title}
                       loading="lazy"
+                      decoding="async"
                       className="martial-cert-img"
                     />
                     <div className="martial-cert-hover-overlay">

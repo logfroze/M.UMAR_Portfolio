@@ -5,18 +5,43 @@ export const projects = [
   {
     id: 100,
     name: 'Log Froze Marketplace',
-    description: 'A comprehensive food marketplace application connecting users with local home chefs to sell their daily meals and earn.',
+    description: 'Flagship multi-role food marketplace owned and founded by me — connecting users with local home chefs, riders, and Safepay/PayFast payments.',
     tech: ['React Native', 'Firebase', 'Laravel'],
     category: 'Apps',
     github: '#',
     live: '#',
-    image: '/projects/top_Preview.png',
+    image: '/projects/top_Preview.webp',
     status: 'coming-soon',
-    tag: 'My biggest project this far',
+    tag: 'My biggest project this far · Owner',
     featured: true,
   },
 
   // ── Live Projects ────────────────────────────────────────────
+  {
+    id: 101,
+    name: 'AXENDRA',
+    description: 'Flagship platform owned and built by me — a centralized Next.js 16 & Supabase project command center tracking 29+ products, live site/DB health, cloud accounts, and a zero-knowledge KeyNest vault.',
+    tech: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS'],
+    category: 'Apps',
+    github: '#',
+    live: '#projects',
+    image: '/projects/axendra.webp',
+    status: 'live',
+    tag: 'Flagship Platform · Owner',
+    isNewlyUpdated: true,
+  },
+  {
+    id: 102,
+    name: 'KAMPLYRA',
+    description: 'Student super app, academic OS, and multi-tenant campus marketplace owned and founded by me — featuring Mr. Paper AI study companion, digital classrooms, and verified campus commerce.',
+    tech: ['React Native', 'Expo', 'Laravel', 'Tailwind CSS'],
+    category: 'Apps',
+    github: '#',
+    live: '#projects',
+    image: '/projects/kamplyra.webp',
+    status: 'live',
+    tag: 'Student Super App · Owner',
+  },
   {
     id: 21,
     name: 'LogHouse',
@@ -25,7 +50,7 @@ export const projects = [
     category: 'Portfolio',
     github: '#',
     live: 'https://loghouse-portfolio.vercel.app/',
-    image: '/projects/loghouse.png',
+    image: '/projects/loghouse.webp',
     status: 'live',
   },
   {
@@ -36,7 +61,7 @@ export const projects = [
     category: 'Websites',
     github: '#',
     live: 'https://grub-gules.vercel.app/',
-    image: '/projects/grub.png',
+    image: '/projects/grub.webp',
     status: 'live',
   },
   {
@@ -47,7 +72,7 @@ export const projects = [
     category: 'Websites',
     github: '#',
     live: 'https://skdd-nu.vercel.app/',
-    image: '/projects/shotokan-karate.png',
+    image: '/projects/shotokan-karate.webp',
     status: 'live',
   },
   {
@@ -58,7 +83,7 @@ export const projects = [
     category: 'Business',
     github: '#',
     live: 'https://msclothes.vercel.app/',
-    image: '/projects/msclothes.png',
+    image: '/projects/msclothes.webp',
     status: 'live',
   },
   {
@@ -69,18 +94,18 @@ export const projects = [
     category: 'Portfolio',
     github: '#',
     live: 'https://raziaartist.vercel.app/',
-    image: '/projects/razia-artist.png',
+    image: '/projects/razia-artist.webp',
     status: 'live',
   },
   {
     id: 5,
     name: 'LogFroze Website',
-    description: 'Personal brand and business website featuring services, portfolio, and professional online presence.',
+    description: 'Official brand and business platform for my LogFroze foodtech venture — featuring services, compliance, and online ordering presence.',
     tech: ['React', 'Bootstrap', 'Node.js', 'Firebase'],
     category: 'Business',
     github: '#',
     live: 'https://logfroze-website.vercel.app/',
-    image: '/projects/logfroze-website.png',
+    image: '/projects/logfroze-website.webp',
     status: 'live',
   },
   {
@@ -91,7 +116,7 @@ export const projects = [
     category: 'Apps',
     github: '#',
     live: 'https://grub-mini.vercel.app/',
-    image: '/projects/grub-mini.png',
+    image: '/projects/grub-mini.webp',
     status: 'live',
   },
   {
@@ -102,7 +127,7 @@ export const projects = [
     category: 'Business',
     github: '#',
     live: 'https://kharalhostel.vercel.app/',
-    image: '/projects/kharal-hostel.png',
+    image: '/projects/kharal-hostel.webp',
     status: 'live',
   },
   {
@@ -113,7 +138,7 @@ export const projects = [
     category: 'Apps',
     github: '#',
     live: 'https://logmob.vercel.app/',
-    image: '/projects/logmob.png',
+    image: '/projects/logmob.webp',
     status: 'live',
   },
   {
@@ -124,7 +149,7 @@ export const projects = [
     category: 'Apps',
     github: '#',
     live: 'https://khataonline.vercel.app',
-    image: '/projects/khataonline.png',
+    image: '/projects/khataonline.webp',
     status: 'live',
   },
   {
@@ -135,7 +160,7 @@ export const projects = [
     category: 'Apps',
     github: '#',
     live: 'https://stockup-mini.vercel.app',
-    image: '/projects/stockup.png',
+    image: '/projects/stockup.webp',
     status: 'live',
   },
   {
@@ -146,7 +171,7 @@ export const projects = [
     category: 'Websites',
     github: '#',
     live: 'https://servaid-pakistan.vercel.app/',
-    image: '/projects/servaid-pakistan.png',
+    image: '/projects/servaid-pakistan.webp',
     status: 'live',
   },
   {
@@ -157,7 +182,7 @@ export const projects = [
     category: 'Business',
     github: '#',
     live: 'https://maqdas-fits.vercel.app/',
-    image: '/projects/maqdas-fits.png',
+    image: '/projects/maqdas-fits.webp',
     status: 'live',
   },
   {
@@ -168,7 +193,7 @@ export const projects = [
     category: 'Apps',
     github: '#',
     live: 'https://capdes.vercel.app/',
-    image: '/projects/capdes.png',
+    image: '/projects/capdes.webp',
     status: 'live',
   },
   {
@@ -179,7 +204,7 @@ export const projects = [
     category: 'Business',
     github: '#',
     live: 'https://swera-tailor.vercel.app/',
-    image: '/projects/swera-tailor.png',
+    image: '/projects/swera-tailor.webp',
     status: 'live',
   },
   {
@@ -190,7 +215,7 @@ export const projects = [
     category: 'Websites',
     github: '#',
     live: 'https://zynex-assignment.vercel.app/',
-    image: '/projects/zynex-assignment.png',
+    image: '/projects/zynex-assignment.webp',
     status: 'live',
   },
   {
@@ -201,7 +226,7 @@ export const projects = [
     category: 'Websites',
     github: '#',
     live: 'https://servaid-design.vercel.app/',
-    image: '/projects/servaid-design.png',
+    image: '/projects/servaid-design.webp',
     status: 'live',
   },
   {
@@ -212,7 +237,7 @@ export const projects = [
     category: 'Portfolio',
     github: '#',
     live: 'https://3-d-animated-blueprint.vercel.app/',
-    image: '/projects/3d-blueprint.png',
+    image: '/projects/3d-blueprint.webp',
     status: 'live',
   },
 

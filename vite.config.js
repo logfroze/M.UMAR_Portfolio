@@ -37,8 +37,14 @@ export default defineConfig({
         ]
       },
       workbox: {
-        // Only precache app-shell assets; exclude large gallery image folders
-        globPatterns: ['**/*.{js,css,html,ico,svg,pdf}', 'logos/**/*.png', 'projects/**/*.png', 'about/**/*.{png,jpg,jpeg}'],
+        // Only precache app-shell + fast compressed project/internship WebP previews
+        globPatterns: [
+          '**/*.{js,css,html,ico,svg,pdf}',
+          'logos/**/*.{png,webp}',
+          'projects/**/*.{png,webp}',
+          'internships/**/*.{png,webp}',
+          'about/**/*.{png,jpg,jpeg,webp}',
+        ],
         globIgnores: ['creative/**', 'documents/**', 'writing/**', 'writing_rendered/**'],
         maximumFileSizeToCacheInBytes: 5000000
       },

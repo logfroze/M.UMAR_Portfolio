@@ -141,7 +141,7 @@
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 24px;
 }
 
@@ -169,6 +169,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .project-card-image {
@@ -461,6 +462,29 @@
 
 @media (max-width: 768px) {
   .projects-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .project-status-tabs {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .project-status-tab-btn {
+    padding: 7px 14px;
+    font-size: 0.8rem;
+  }
+  .project-filters {
+    gap: 6px;
+    margin-bottom: 26px;
+  }
+  .project-filter-btn {
+    padding: 6px 14px;
+    font-size: 0.78rem;
+  }
+  .project-card-image {
+    height: 185px;
+  }
+  .project-card-body {
+    padding: 16px;
   }
 }

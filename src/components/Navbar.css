@@ -230,7 +230,10 @@ body.admin-mode-active .navbar-custom {
 
 /* Mobile */
 .nav-mobile {
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-height: calc(100vh - 64px);
+  -webkit-overflow-scrolling: touch;
   border-top: 1px solid var(--border);
   background: var(--bg-glass-heavy);
   backdrop-filter: blur(16px);
@@ -243,9 +246,9 @@ body.admin-mode-active .navbar-custom {
   border: none;
   border-bottom: 1px solid var(--border-light);
   color: var(--secondary);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 500;
-  padding: 14px 24px;
+  padding: 11px 20px;
   text-align: left;
   cursor: pointer;
   transition: var(--transition);

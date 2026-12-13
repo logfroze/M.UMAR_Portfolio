@@ -8,9 +8,9 @@ export const resumeData = {
     github: 'https://github.com/logfrozeofficial',
     linkedin: 'www.linkedin.com/in/muhammad-umar-8149103a1',
     portfolio: 'https://umar-alan-portfolio.vercel.app/',
-    photo: '/logos/pwa-logo.png',
+    photo: '/logos/pwa-logo.webp',
   },
-  summary: 'Passionate Full Stack Web Developer with experience building modern web applications using React, Next.js, JavaScript, Tailwind CSS, Firebase, Supabase, and Laravel. Experienced in developing responsive websites, dashboards, PWAs, and AI-assisted software solutions. Strong interest in SaaS development, API integration, and scalable web applications.',
+  summary: 'Full Stack Developer, Product Founder, and Owner of AXENDRA, Kamplyra, and LogFroze. Experienced in building scalable web apps, cross-platform mobile ecosystems, and AI-assisted platforms using React, Next.js, React Native/Expo, Tailwind CSS, Firebase, Supabase, and Laravel.',
   education: [
     {
       degree: 'Bachelor of Science in Computer Science (BSCS)',
@@ -21,10 +21,31 @@ export const resumeData = {
     },
   ],
   entrepreneurship: {
-    title: 'ENTREPRENEURSHIP',
-    company: 'LOG FROZE',
-    description: 'Founder of LOG FROZE, a startup focused on developing and managing a homemade food delivery platform. Gained practical experience in product planning, branding, customer management and business operations.',
+    title: 'ENTREPRENEURSHIP & VENTURE OWNERSHIP',
+    company: 'AXENDRA · KAMPLYRA · LOG FROZE',
+    description: 'Founder and Owner of AXENDRA (cloud project command center), Kamplyra (student super app & campus marketplace), and LogFroze (homemade food delivery & multi-vendor marketplace ecosystem).',
     link: 'https://logfroze-website.vercel.app',
+    ventures: [
+      {
+        badge: 'AX',
+        name: 'AXENDRA',
+        role: 'Founder & Owner',
+        description: 'Built and own AXENDRA, a centralized Next.js 16 + Supabase cloud project management dashboard and PWA tracking 29+ products, live site/DB health monitoring, cloud account mapping, and a zero-knowledge KeyNest vault.',
+      },
+      {
+        badge: 'KM',
+        name: 'KAMPLYRA',
+        role: 'Founder & Owner',
+        description: 'Founder and Owner of KAMPLYRA, an all-in-one connected student super app, academic OS, and multi-tenant campus marketplace built with React Native/Expo, Laravel + Filament, and Mr. Paper AI.',
+      },
+      {
+        badge: 'lg',
+        name: 'LOG FROZE',
+        role: 'Founder & Owner',
+        description: 'Founder and Owner of LOG FROZE, a multi-surface homemade food delivery and marketplace platform spanning multi-role mobile apps, Laravel API, kiosk ordering software, and Safepay/PayFast payments.',
+        link: 'https://logfroze-website.vercel.app',
+      },
+    ],
   },
   experience: [
     {
@@ -44,5 +65,5 @@ export const resumeData = {
     religion: 'Islam',
     languages: 'Urdu, Punjabi, English'
   },
-  lastUpdated: 'August 2026'
+  lastUpdated: 'December 2026'
 };

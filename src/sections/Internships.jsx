@@ -214,6 +214,7 @@ export default function Internships() {
                     alt={project.name}
                     className="project-image-real"
                     loading="lazy"
+                    decoding="async"
                   />
                   <div className="project-card-overlay">
                     <a

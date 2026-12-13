@@ -15,9 +15,9 @@ export const initialHeroAboutData = {
   subtitle: 'A multidisciplinary creator bridging technology, design, and communication.',
   introParagraphs: [
     "I'm Muhammad Umar.",
-    "A Full Stack Developer, Digital Creator, Designer, and Writer passionate about building meaningful digital experiences. Currently in my final semester of BSCS, I've spent the past years honing my skills across web development, app development, graphic design, video editing, and content creation.",
-    "With 3 years of martial arts training in Shotokan Karate, I bring the same discipline, focus, and consistency to every project I undertake. I believe in continuous learning, clean code, and designs that speak louder than words.",
-    "My approach combines technical precision with creative thinking whether I'm building a full-stack application, designing a brand identity, or crafting compelling content. I don't just build software; I create complete digital experiences.",
+    "A Full Stack Developer, Product Founder, Digital Creator, and Writer passionate about building scalable digital ecosystems. I am the Founder & Owner of AXENDRA (my flagship cloud-synced project command center and zero-knowledge vault managing 29+ software products), Kamplyra (an all-in-one student super app and campus marketplace), and LogFroze (a multi-surface food delivery and vendor marketplace ecosystem).",
+    "With 3 years of martial arts training in Shotokan Karate, I bring the same discipline, focus, and consistency to every system I architect. I believe in continuous learning, clean engineering, and products built for real-world impact.",
+    "My approach combines technical precision with product ownership — whether I'm engineering full-stack Next.js, React Native, and Laravel platforms, designing brand systems, or leading end-to-end delivery.",
   ],
   stats: [
     { number: '15+', label: 'Projects' },
@@ -121,7 +121,7 @@ export const initialSkillsData = [
 export const initialProjectsData = initialProjects.map((p, idx) => ({
   ...p,
   visibility: 'public',
-  isNewlyUpdated: idx === 0,
+  isNewlyUpdated: p.isNewlyUpdated !== undefined ? p.isNewlyUpdated : idx === 0,
 }));
 
 // Hierarchical Internships Data Model
@@ -334,8 +334,8 @@ export const initialSectionVisibility = {
 
 // Full Default Portfolio State
 export const defaultPortfolioData = {
-  version: 1,
-  lastUpdatedDate: 'September 18, 2026',
+  version: 2,
+  lastUpdatedDate: 'December 13, 2026',
   heroAbout: initialHeroAboutData,
   skills: initialSkillsData,
   projects: initialProjectsData,

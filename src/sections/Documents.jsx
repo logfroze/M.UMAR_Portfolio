@@ -125,6 +125,7 @@ export default function Documents() {
                   src={encodeURI(doc.image)}
                   alt={doc.title}
                   loading="lazy"
+                  decoding="async"
                   className="document-card-img"
                 />
                 <div className="document-card-hover-overlay">

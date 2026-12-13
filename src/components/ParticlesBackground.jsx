@@ -6,8 +6,14 @@ export default function ParticlesBackground() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    if (!canvas) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
     const ctx = canvas.getContext('2d');
-    let animId;
+    let animId = null;
+    let isVisible = true;
     let particles = [];
 
     const getParticleColor = () => {
@@ -20,7 +26,7 @@ export default function ParticlesBackground() {
       canvas.height = window.innerHeight;
     };
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, { passive: true });
 
     class Particle {
       constructor() {
@@ -48,22 +54,26 @@ export default function ParticlesBackground() {
       }
     }
 
-    const count = Math.min(80, Math.floor((canvas.width * canvas.height) / 15000));
+    const isMobile = window.innerWidth < 768;
+    const maxParticles = isMobile ? 28 : 65;
+    const count = Math.min(maxParticles, Math.floor((canvas.width * canvas.height) / 16000));
     for (let i = 0; i < count; i++) {
       particles.push(new Particle());
     }
 
+    const maxDistSq = isMobile ? 95 * 95 : 120 * 120;
     const drawLines = (color) => {
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
+          const distSq = dx * dx + dy * dy;
+          if (distSq < maxDistSq) {
+            const ratio = 1 - Math.sqrt(distSq / maxDistSq);
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(${color}, ${0.06 * (1 - dist / 120)})`;
+            ctx.strokeStyle = `rgba(${color}, ${0.06 * ratio})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -72,17 +82,49 @@ export default function ParticlesBackground() {
     };
 
     const animate = () => {
+      if (!isVisible || document.hidden) {
+        animId = null;
+        return;
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const color = getParticleColor();
-      particles.forEach(p => { p.update(); p.draw(color); });
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw(color);
+      }
       drawLines(color);
       animId = requestAnimationFrame(animate);
     };
-    animate();
 
+    const startAnim = () => {
+      if (animId === null && isVisible && !document.hidden) {
+        animId = requestAnimationFrame(animate);
+      }
+    };
+
+    let observer;
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          isVisible = entries[0]?.isIntersecting ?? true;
+          if (isVisible) startAnim();
+        },
+        { threshold: 0.01 }
+      );
+      observer.observe(canvas);
+    }
+
+    const onVisibility = () => {
+      if (!document.hidden && isVisible) startAnim();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    startAnim();
 
     return () => {
-      cancelAnimationFrame(animId);
+      if (animId !== null) cancelAnimationFrame(animId);
+      if (observer) observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('resize', resize);
     };
   }, []);

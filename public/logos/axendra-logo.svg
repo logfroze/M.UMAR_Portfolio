@@ -1,0 +1,12 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="128" height="128" rx="28" fill="#09090B"/>
+  <rect x="2" y="2" width="124" height="124" rx="26" stroke="#27272A" stroke-width="2"/>
+  <path d="M64 26L98 94H81.5L64 58L46.5 94H30L64 26Z" fill="url(#axendra_grad)"/>
+  <circle cx="64" cy="82" r="7" fill="#FAFAFA"/>
+  <defs>
+    <linearGradient id="axendra_grad" x1="30" y1="26" x2="98" y2="94" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#818CF8"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+</svg>

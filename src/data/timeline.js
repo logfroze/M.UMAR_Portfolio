@@ -26,7 +26,12 @@ export const timelineEvents = [
   },
   {
     year: '2025',
-    title: 'Final Semester BSCS',
-    description: 'Approaching the finish line with a strong portfolio of projects, clients, and creative work built over 4 years.',
+    title: 'BSCS Final Stretch & LogFroze Founder',
+    description: 'Founded and launched LogFroze as a multi-surface homemade food delivery and marketplace ecosystem alongside client platforms.',
+  },
+  {
+    year: '2026',
+    title: 'Founder & Owner of Kamplyra & AXENDRA',
+    description: 'Built and launched Kamplyra (connected student super app & campus marketplace) and AXENDRA (centralized Next.js + Supabase cloud command center, health monitor, and zero-knowledge vault managing 29+ products).',
   },
 ];

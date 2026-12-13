@@ -241,15 +241,22 @@ export default function CreativeWork() {
                   </div>
                 )}
 
-                {/* Background — real image if available, gradient otherwise */}
+                {/* Background — lazy-loaded image if available, gradient otherwise */}
                 <div
-                  className="creative-card-bg"
-                  style={coverImage
-                    ? { backgroundImage: `url("${encodeURI(coverImage)}")` }
-                    : { background: `linear-gradient(135deg, ${item.color}22, ${item.color}08)` }
-                  }
+                  className={`creative-card-bg ${coverImage ? 'creative-card-bg--has-image' : ''}`}
+                  style={!coverImage ? { background: `linear-gradient(135deg, ${item.color}22, ${item.color}08)` } : undefined}
                 >
-                  {!coverImage && <item.icon className="creative-card-icon" style={{ color: item.color }} />}
+                  {coverImage ? (
+                    <img
+                      src={encodeURI(coverImage)}
+                      alt={item.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="creative-card-cover-img"
+                    />
+                  ) : (
+                    <item.icon className="creative-card-icon" style={{ color: item.color }} />
+                  )}
                   {isVideo && (
                     <div className="creative-card-play">
                       <FaPlay />

@@ -140,21 +140,131 @@
   margin-top: 4px;
 }
 
+/* ── Ventures & Ownership Strip ── */
+.about-ventures {
+  margin-top: 52px;
+  padding-top: 36px;
+  border-top: 1px solid var(--border);
+}
+
+.about-ventures-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.about-ventures-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.about-ventures-sub {
+  font-size: 0.85rem;
+  color: var(--secondary);
+  margin: 0;
+}
+
+.about-ventures-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.about-venture-card {
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.about-venture-card--flagship {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+  background: color-mix(in srgb, var(--primary) 6%, var(--card));
+}
+
+.about-venture-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.about-venture-name {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--text);
+  margin: 0;
+}
+
+.about-venture-role {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 3px 9px;
+  border-radius: 50px;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+.about-venture-role--flagship {
+  background: var(--primary);
+  color: var(--bg);
+  border-color: var(--primary);
+}
+
+.about-venture-desc {
+  font-size: 0.86rem;
+  color: var(--secondary);
+  line-height: 1.6;
+  margin: 0;
+  flex: 1;
+}
+
+.about-venture-stack {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin: 0;
+}
+
 @media (max-width: 992px) {
   .about-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 32px;
   }
   .about-photo {
-    max-width: 260px;
+    max-width: 240px;
+  }
+  .about-ventures-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 }
 
 @media (max-width: 576px) {
   .about-stats {
     grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
   .about-highlights {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .about-highlight-item {
+    padding: 9px 10px;
+    font-size: 0.76rem;
+  }
+  .about-ventures {
+    margin-top: 38px;
+    padding-top: 28px;
   }
 }

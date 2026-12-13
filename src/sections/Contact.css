@@ -32,6 +32,8 @@
   color: var(--text);
   font-size: 0.9rem;
   font-weight: 500;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .contact-link-item:hover {
@@ -107,9 +109,13 @@
 
 @media (max-width: 768px) {
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
   }
   .form-row {
     grid-template-columns: 1fr;
+  }
+  .contact-form {
+    padding: 22px 16px;
   }
 }

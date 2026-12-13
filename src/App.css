@@ -93,6 +93,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -103,6 +105,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  max-width: 100%;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -259,10 +262,16 @@ img {
 /* ===== RESPONSIVE GLOBALS ===== */
 @media (max-width: 768px) {
   .section {
-    padding: 60px 0;
+    padding: 58px 0;
   }
   .section-header {
-    margin-bottom: 40px;
+    margin-bottom: 34px;
+  }
+  .container {
+    padding: 0 16px;
+  }
+  .section-subtitle {
+    font-size: 0.95rem;
   }
 }
 
